@@ -1,0 +1,31 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.NodemailerProvider = void 0;
+const nodemailer_1 = require("nodemailer");
+class NodemailerProvider {
+    client;
+    fromEmail;
+    constructor(config) {
+        this.client = (0, nodemailer_1.createTransport)({
+            host: config.host,
+            port: config.port,
+            secure: false,
+            auth: {
+                user: config.user,
+                pass: config.pass
+            }
+        });
+        this.fromEmail = config.fromEmail;
+    }
+    async sendMail(email, subject, html) {
+        await this.client.sendMail({
+            from: {
+                address: this.fromEmail
+            },
+            to: email,
+            subject: subject,
+            html: html
+        });
+    }
+}
+exports.NodemailerProvider = NodemailerProvider;
